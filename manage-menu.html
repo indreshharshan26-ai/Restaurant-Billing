@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>🍽️ Menu Management</h1>
+            <div class="nav-links">
+                <a href="index.html">Menu</a>
+                <a href="manage-menu.html">Manage Menu</a>
+                <a href="sales-report.html">Sales Report</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="management-section">
+                <h2>Manage Menu Items</h2>
+                
+                <!-- Add New Item Form -->
+                <div class="add-item-form">
+                    <h3>Add New Menu Item</h3>
+                    <form id="add-item-form">
+                        <div class="form-group">
+                            <label for="item-name">Item Name:</label>
+                            <input type="text" id="item-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-category">Category:</label>
+                            <select id="item-category" required>
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Rice">Rice</option>
+                                <option value="Bread">Bread</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-price">Price (₹):</label>
+                            <input type="number" id="item-price" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-image">Image URL:</label>
+                            <input type="url" id="item-image" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-description">Description:</label>
+                            <textarea id="item-description" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-add">Add Item</button>
+                    </form>
+                </div>
+
+                <!-- Menu Items Table -->
+                <div class="menu-items-table">
+                    <h3>Menu Items</h3>
+                    <div class="table-wrapper">
+                        <table id="menu-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menu-table-body">
+                                <!-- Menu items will be dynamically loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/menu-manager.js"></script>
+</body>
+</html>
+

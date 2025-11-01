@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant - Menu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>🍽️ Restaurant Menu</h1>
+            <div class="nav-links">
+                <a href="index.html">Menu</a>
+                <a href="manage-menu.html">Manage Menu</a>
+                <a href="sales-report.html">Sales Report</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="menu-section">
+                <h2>Our Menu</h2>
+                <div id="menu-grid" class="menu-grid">
+                    <!-- Menu items will be dynamically loaded here -->
+                </div>
+            </div>
+
+            <div class="cart-section" id="cart-section">
+                <div class="cart-header">
+                    <h2>Shopping Cart</h2>
+                    <button id="clear-cart-btn" class="btn-clear">Clear Cart</button>
+                </div>
+                <div id="cart-items" class="cart-items">
+                    <p class="empty-cart">Your cart is empty</p>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <strong>Total: ₹<span id="cart-total">0.00</span></strong>
+                    </div>
+                    <button id="pay-now-btn" class="btn-pay" disabled>Pay Now</button>
+                    <button id="print-bill-btn" class="btn-print" disabled>Print Bill</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Payment</h2>
+            <div class="qr-section">
+                <p>Scan QR Code to Pay</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=UPI_PAYMENT_LINK_HERE" alt="QR Code" id="qr-code">
+                <p class="qr-text">UPI ID: yourrestaurant@upi</p>
+            </div>
+            <div class="payment-actions">
+                <button id="confirm-payment-btn" class="btn-confirm">Confirm Payment</button>
+                <button id="cancel-payment-btn" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Print Section (Hidden until print) -->
+    <div id="print-bill" class="print-bill" style="display: none;">
+        <div class="bill-header">
+            <h2>Restaurant Bill</h2>
+            <p>Bill No: <span id="bill-number"></span></p>
+            <p>Date: <span id="bill-date"></span></p>
+        </div>
+        <div class="bill-items" id="print-items">
+            <!-- Bill items will be inserted here -->
+        </div>
+        <div class="bill-total">
+            <strong>Total Amount: ₹<span id="print-total"></span></strong>
+        </div>
+        <div class="bill-footer">
+            <p>Thank you for your visit!</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+
